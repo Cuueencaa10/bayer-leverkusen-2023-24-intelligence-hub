@@ -1,0 +1,86 @@
+# ============================================================
+# Python
+# ============================================================
+
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+
+# ============================================================
+# Jupyter / desarrollo académico
+# ============================================================
+
+.ipynb_checkpoints/
+*.ipynb
+/notebooks/
+
+
+# ============================================================
+# Variables y secretos locales
+# ============================================================
+
+.env
+.streamlit/secrets.toml
+
+
+# ============================================================
+# Outputs y diagnósticos
+# ============================================================
+
+/outputs/
+
+
+# ============================================================
+# Archivos locales de entrega / trabajo
+# ============================================================
+
+/*.zip
+/*.pdf
+
+
+# ============================================================
+# IDE / sistema operativo
+# ============================================================
+
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+
+# ============================================================
+# DATA
+# Conservar únicamente el payload productivo.
+# ============================================================
+
+/data/*
+
+!/data/database/
+!/data/processed/
+!/data/raw/
+
+
+# SQLite productiva
+/data/database/*
+
+!/data/database/bayer_leverkusen_2023_24.sqlite
+
+
+# Índice puente productivo
+/data/processed/*
+
+!/data/processed/indice_partidos_bayer_2023_24.csv
+
+
+# Fallback OpenLigaDB
+/data/raw/*
+
+!/data/raw/openligadb/
+
+/data/raw/openligadb/*
+
+!/data/raw/openligadb/bl1_2023.json
