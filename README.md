@@ -49,6 +49,10 @@ La aplicación incluye:
 
 ### StatsBomb Open Data
 
+<img src="assets/statsbomb_logo.png" alt="StatsBomb" width="220">
+
+El logotipo se utiliza exclusivamente como atribución de la fuente de datos.
+
 Se utiliza como fuente principal de métricas de rendimiento.
 
 La cobertura productiva comprende los 34 partidos disputados por Bayer Leverkusen en Bundesliga 2023/24.

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import math
 
 import altair as alt
@@ -240,6 +242,17 @@ with source_col_1:
         "**Fuente 1 · StatsBomb Open Data**  \n"
         "Rendimiento individual consultado desde "
         "SQLite en modo de solo lectura."
+    )
+
+    statsbomb_logo_path = (
+        Path(__file__).resolve().parents[1]
+        / "assets"
+        / "statsbomb_logo.png"
+    )
+
+    st.image(
+        str(statsbomb_logo_path),
+        width=180,
     )
 
 

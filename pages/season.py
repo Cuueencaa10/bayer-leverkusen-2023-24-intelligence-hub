@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import altair as alt
 import pandas as pd
 import streamlit as st
@@ -96,6 +98,17 @@ with source_col_1:
         "**Fuente 1 · StatsBomb Open Data**  \n"
         "Métricas de rendimiento consultadas desde la base "
         "SQLite productiva en modo de solo lectura."
+    )
+
+    statsbomb_logo_path = (
+        Path(__file__).resolve().parents[1]
+        / "assets"
+        / "statsbomb_logo.png"
+    )
+
+    st.image(
+        str(statsbomb_logo_path),
+        width=180,
     )
 
 

@@ -23,6 +23,7 @@ from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import (
+    Image,
     KeepTogether,
     LongTable,
     PageBreak,
@@ -45,7 +46,42 @@ class PDFGenerationError(RuntimeError):
 
 
 # ---------------------------------------------------------------------
-# Fuentes
+# Atribución StatsBomb Open Data
+# ---------------------------------------------------------------------
+
+STATSBOMB_LOGO_PATH = (
+    Path(__file__).resolve().parents[1]
+    / "assets"
+    / "statsbomb_logo.png"
+)
+
+
+def _statsbomb_logo_flowable() -> Image:
+    """Construye el logotipo de atribución de StatsBomb."""
+
+    if not STATSBOMB_LOGO_PATH.is_file():
+        raise PDFGenerationError(
+            "No se encuentra el logotipo de atribución "
+            "de StatsBomb Open Data."
+        )
+
+    logo_width = 36 * mm
+
+    logo_height = (
+        logo_width
+        * 943
+        / 5885
+    )
+
+    return Image(
+        str(STATSBOMB_LOGO_PATH),
+        width=logo_width,
+        height=logo_height,
+    )
+
+
+# ---------------------------------------------------------------------
+# Fuentes tipográficas
 # ---------------------------------------------------------------------
 
 def _reportlab_root() -> Path:
@@ -570,6 +606,17 @@ def build_season_report_pdf(
         Paragraph(
             "Fuentes de datos",
             styles["heading"],
+        )
+    )
+
+    story.append(
+        _statsbomb_logo_flowable()
+    )
+
+    story.append(
+        Spacer(
+            1,
+            1.5 * mm,
         )
     )
 
@@ -1142,6 +1189,17 @@ def build_match_player_report_pdf(
         Paragraph(
             "Fuentes de datos",
             styles["heading"],
+        )
+    )
+
+    story.append(
+        _statsbomb_logo_flowable()
+    )
+
+    story.append(
+        Spacer(
+            1,
+            1.5 * mm,
         )
     )
 
