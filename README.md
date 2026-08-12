@@ -406,11 +406,15 @@ La disponibilidad de OpenLigaDB puede depender de un servicio remoto; por ello s
 
 ## 18. Despliegue
 
-Estado actual:
+La aplicación se encuentra desplegada públicamente en Streamlit Community Cloud.
 
-    PENDIENTE DE DESPLIEGUE PÚBLICO
+**Aplicación pública:**
 
-La URL pública se incorporará a este README únicamente después de validar el despliegue real de la aplicación.
+https://bayer-leverkusen-2023-24-intelligence-app.streamlit.app/
+
+El despliegue utiliza la rama `main` del repositorio, `app.py` como punto de entrada y las variables de autenticación configuradas mediante el sistema de Secrets de Streamlit Community Cloud.
+
+La versión desplegada fue validada funcionalmente comprobando autenticación, navegación, ambas páginas analíticas, filtros, fuentes de datos, generación de PDF, impresión, cierre de sesión y protección del contenido sin autenticar.
 
 ---
 
